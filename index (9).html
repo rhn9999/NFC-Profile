@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f2ed">
+<meta name="description" content="Rohan Neelkanth Perla — Making ideas real. Full-Stack Web Developer.">
+<title>Rohan Perla — Making Ideas Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2ed;--ink:#171817;--muted:#777873;--line:rgba(23,24,23,.17);--accent:#d8ff55;--panel:#e9e7e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;transition:background .25s,color .25s}
+body.dark{--paper:#111311;--ink:#f1f0e9;--muted:#a4a69e;--line:rgba(241,240,233,.2);--accent:#d8ff55;--panel:#1d211d}
+a{color:inherit;text-decoration:none}.page{width:min(1440px,100% - 64px);margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px}.logo{font-weight:800;font-size:18px;letter-spacing:-.08em}.nav-right{display:flex;align-items:center;gap:28px}.theme{border:0;background:none;color:var(--ink);font:500 11px Manrope;cursor:pointer;padding:8px 0}.theme span{font-size:17px;vertical-align:-2px;margin-right:7px}
+.hero{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:space-between;padding:6vh 0 30px;position:relative}.hero-top{display:flex;align-items:center;justify-content:space-between;font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.hero-art{height:min(42vh,420px);min-height:240px;margin:4vh 0;position:relative;overflow:hidden;background:#161816;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.art-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(216,255,85,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(216,255,85,.07) 1px,transparent 1px);background-size:48px 48px;z-index:1;pointer-events:none}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:contrast(1.06) saturate(1.08);opacity:.9;transition:transform .6s ease}
+.hero-art:hover .hero-photo{transform:scale(1.02)}
+.art-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,17,.15) 0%,rgba(17,19,17,.65) 100%);z-index:1;pointer-events:none}
+.art-label{position:absolute;left:24px;bottom:20px;font:10px 'DM Mono',monospace;letter-spacing:.1em;color:#f1f0e9;z-index:2;background:rgba(17,19,17,.6);backdrop-filter:blur(6px);padding:6px 10px;border:1px solid rgba(255,255,255,.15)}.art-index{position:absolute;right:24px;top:20px;font:10px 'DM Mono',monospace;color:#d8ff55;z-index:2;background:rgba(17,19,17,.6);backdrop-filter:blur(6px);padding:6px 10px;border:1px solid rgba(216,255,85,.25)}
+.hero-title{display:flex;align-items:end;justify-content:space-between;gap:25px}.hero h1{font-size:clamp(56px,12.5vw,190px);line-height:.78;letter-spacing:-.105em;font-weight:800;margin:0;text-transform:uppercase}.hero h1 span{display:block}.hero-sub{font-size:clamp(14px,2vw,22px);letter-spacing:-.04em;margin:0 0 5px;white-space:nowrap}.scroll{margin-top:34px;display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase}.scroll a{display:flex;align-items:center;gap:12px}.arrow{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:17px;transition:.2s}.scroll a:hover .arrow{background:var(--ink);color:var(--paper);transform:translateY(3px)}
+.connect{padding:105px 0 45px;border-top:1px solid var(--line)}.connect-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:75px}.connect h2{font-size:clamp(42px,8vw,105px);line-height:.9;letter-spacing:-.09em;margin:0;font-weight:700}.eyebrow{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 55px}.contact-item{border-top:1px solid var(--line);padding:22px 0 25px;display:flex;justify-content:space-between;gap:15px;align-items:center}.contact-label{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em}.contact-value{font-size:clamp(13px,1.5vw,17px);font-weight:600;text-align:right;overflow-wrap:anywhere}.contact-value em{font-style:normal;color:var(--muted);font-size:13px;margin-left:8px}.contact-item:hover .contact-value{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.save-row{border-top:1px solid var(--line);padding:28px 0;display:flex;justify-content:space-between;align-items:center;margin-top:12px}.save{border:0;background:var(--ink);color:var(--paper);padding:15px 21px;border-radius:100px;font:600 12px Manrope;cursor:pointer;transition:.2s}.save:hover{background:#6a7d32;color:white;transform:translateY(-2px)}.micro{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.05em}
+.resume-row{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;align-items:center}.resume-actions{display:flex;gap:20px;align-items:center}.resume-row a{font-size:13px;font-weight:700}.resume-row a:hover{text-decoration:underline;text-underline-offset:5px}
+footer{border-top:1px solid var(--line);padding:22px 0 28px;display:flex;justify-content:space-between;gap:15px;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+@media(max-width:700px){.page{width:calc(100% - 36px)}.nav{height:64px}.nav-right{gap:15px}.hero{min-height:calc(92svh - 64px);padding:5vh 0 25px}.hero-art{height:34vh;margin:4vh 0}.hero-title{display:block}.hero h1{font-size:clamp(55px,15vw,105px)}.hero-sub{margin-top:18px}.connect{padding:75px 0 30px}.connect-head{margin-bottom:45px}.contact-grid{grid-template-columns:1fr;gap:0}.contact-item{padding:18px 0}.save-row{align-items:flex-start;gap:18px;flex-direction:column}.micro{line-height:1.7}.resume-row{gap:15px}.resume-row a{text-align:right}footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="nav">
+  <a class="logo" href="#">RP.</a>
+  <div class="nav-right">
+    <a class="eyebrow" href="#connect">CONTACT</a>
+    <button class="theme" id="themeToggle" type="button" aria-label="Toggle color theme"><span id="themeIcon">☾</span><b id="themeText">Dark</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="hero-top"><span>Digital identity / 2026</span><span>Gujarat, India ↗</span></div>
+  <div class="hero-art">
+    <img class="hero-photo" src="IMG-20261127-WA0053(1).jpg" alt="Rohan Neelkanth Perla" onerror="this.style.display='none'">
+    <div class="art-grid"></div>
+    <div class="art-vignette"></div>
+    <span class="art-label">FULL-STACK DEVELOPER · MERN</span>
+    <span class="art-index">NFC // 01</span>
+  </div>
+  <div class="hero-title">
+    <h1><span>Rohan</span><span>Perla.</span></h1>
+    <p class="hero-sub">Making ideas real<span style="color:#91b52b">.</span></p>
+  </div>
+  <div class="scroll"><span>Scroll to connect</span><a href="#connect">LET'S CONNECT <span class="arrow">↓</span></a></div>
+</section>
+
+<section class="connect" id="connect">
+  <div class="connect-head"><div><div class="eyebrow">01 / Contact</div><h2>Keep in<br>touch.</h2></div><div class="eyebrow">ROHAN NEELKANTH PERLA<br>FULL-STACK WEB DEVELOPER</div></div>
+  <div class="contact-grid">
+    <a class="contact-item" href="tel:+919725471483"><span class="contact-label">PHONE</span><span class="contact-value">+91 97254 71483 <em>↗</em></span></a>
+    <a class="contact-item" href="mailto:rhnperla@outlook.com"><span class="contact-label">EMAIL</span><span class="contact-value">rhnperla@outlook.com <em>↗</em></span></a>
+    <a class="contact-item" href="https://github.com/rhn9999" target="_blank" rel="noopener"><span class="contact-label">GITHUB</span><span class="contact-value">rhn9999 <em>↗</em></span></a>
+    <a class="contact-item" href="https://linkedin.com/in/rohan-perla" target="_blank" rel="noopener"><span class="contact-label">LINKEDIN</span><span class="contact-value">rohan-perla <em>↗</em></span></a>
+  </div>
+  <div class="save-row"><button class="save" id="saveContact" type="button">Save contact ↓</button><span class="micro">◇ Your details, one tap away. No app required.</span></div>
+  <div class="resume-row">
+    <span class="eyebrow">02 / Resume</span>
+    <div class="resume-actions">
+      <a href="Rohan_Perla_Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+      <a href="Rohan_Perla_Resume.pdf" download="Rohan_Perla_Resume.pdf">Download resume ↓</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a href="#">ROHAN PERLA.</a><span>MADE TO CONNECT ✳ © <span id="year"></span></span></footer>
+</div>
+<script>
+const body=document.body, toggle=document.getElementById('themeToggle');
+toggle.addEventListener('click',()=>{
+  body.classList.toggle('dark');
+  const dark=body.classList.contains('dark');
+  document.getElementById('themeIcon').textContent=dark?'☼':'☾';
+  document.getElementById('themeText').textContent=dark?'Light':'Dark';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#111311':'#f4f2ed';
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+
+document.getElementById('saveContact').addEventListener('click',()=>{
+  const vcf=[
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Perla;Rohan;Neelkanth;;",
+    "FN:Rohan Neelkanth Perla",
+    "TITLE:Full-Stack Web Developer (MERN Stack)",
+    "TEL;TYPE=CELL,VOICE:+919725471483",
+    "EMAIL;TYPE=INTERNET:rhnperla@outlook.com",
+    "URL;TYPE=LinkedIn:https://linkedin.com/in/rohan-perla",
+    "URL;TYPE=GitHub:https://github.com/rhn9999",
+    "NOTE:B.Tech Information Technology, Institute of Advanced Research, Gandhinagar",
+    "END:VCARD"
+  ].join("\r\n");
+
+  const blob=new Blob([vcf],{type:"text/vcard;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='Rohan_Perla.vcf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script>
+</body>
+</html>
